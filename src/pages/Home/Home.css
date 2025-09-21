@@ -1,0 +1,179 @@
+.home-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f0f2f5;
+  padding: 20px;
+  gap: 20px;
+}
+
+.top-rectangle {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  min-height: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: contents;
+  gap: 10px;
+}
+
+.error-text {
+  color: red;
+  font-size: larger;
+}
+
+.template-email-btn {
+  display: flex;
+  gap: 10px; /* Khoảng cách 10px giữa input và button */
+}
+
+.template-email-btn input {
+  flex: 2; /* Chiếm không gian còn lại */
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.template-email-btn .create-button {
+  flex: 1;
+  padding: 10px;
+  font-size: 1rem;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  width: auto; /* Đảm bảo chiều rộng không cố định */
+}
+
+.template-email-btn .create-button:hover {
+  background-color: #0056b3;
+}
+
+.template-input {
+  flex: 1;
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.create-button, 
+.navigate-button,
+.logout-btn {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.create-button:hover,
+.navigate-button:hover,
+.logout-btn:hover {
+  background-color: #0056b3;
+}
+
+.bottom-rectangle {
+  flex: 1;
+  background-color: white;
+  max-height: 40%;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.templates-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.search-input {
+  padding: 5px;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.templates-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.template-item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.template-item input[type="checkbox"] {
+  margin-right: 10px;
+  transform: scale(2);
+}
+
+.template-info {
+  /* Cho phép khối này chiếm phần lớn không gian thừa */
+  flex-grow: 1;  
+  /* Tạo khoảng cách với các nút bên phải */
+  margin-right: 1rem;
+}
+
+.template-info .template-id {
+  font-size: 0.8em;
+  color: #888;
+  font-weight: bold;
+}
+
+.template-info .template-title {
+  margin: 0.25rem 0; /* Giảm khoảng cách trên dưới của tiêu đề */
+  font-size: 1.1em;
+}
+
+.template-info .template-content {
+  margin: 0;
+  color: #555;
+  /* Giới hạn hiển thị nội dung dài, tránh vỡ layout */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 350px; /* Điều chỉnh độ rộng tối đa nếu cần */
+}
+
+.template-actions {
+  display: flex; /* Giúp các nút nằm thẳng hàng */
+  gap: 0.5rem; /* Tạo khoảng cách giữa 2 nút */
+  flex-shrink: 0; /* Ngắn khối này bị co lại */
+}
+
+.update-button,
+.delete-button {
+  /* flex: 1; */
+  padding: 10px;
+  font-size: 1rem;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  width: auto; /* Đảm bảo chiều rộng không cố định */
+  margin-left: 10px;
+}
+
+.template-name:hover,
+.update-button:hover,
+.delete-button:hover {
+  background-color: #0056b3;
+}

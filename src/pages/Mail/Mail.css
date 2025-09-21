@@ -1,0 +1,70 @@
+* {
+  box-sizing: border-box;
+}
+
+.email-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f0f2f5;
+}
+
+.email-sender-form {
+  background: white;
+  padding: 2em;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.01);
+  width: 100%;
+  max-width: 500px;
+}
+
+.email-sender-form h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.email-template-info {
+  margin-bottom: 1rem;
+}
+
+.email-template-info label {
+  display: block;
+  margin-bottom: 0.5em;
+  color: #555;
+}
+
+.email-template-info input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.submit-btn {
+  display: flex;
+}
+
+.send-email-button,
+.go-back-button {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: #007bff;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.send-email-button {
+  margin-right: 5px;
+}
+
+.send-email-button:hover,
+.go-back-button:hover {
+  background-color: #0056b3;
+}
