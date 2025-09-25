@@ -1,9 +1,18 @@
 import React, { useState, useEffect } from "react";
 
-function TemplateForm({ template, onValuesChange }) {
+function TemplateForm({ templateTitle, templateContent, onValuesChange }) {
   // Regex tìm tất cả ${...}
   const regex = /\$\{(.*?)\}/g;
-  const matches = [...template.matchAll(regex)].map((m) => m[1]); // ["username", "plan"]
+
+  // Tìm biến trong cả title và content, sau đó kết hợp, loại bỏ trùng lặp
+  const titleMatches = [...(templateTitle || "").matchAll(regex)].map(
+    (m) => m[1]
+  );
+  const contentMatches = [...(templateContent || "").matchAll(regex)].map(
+    (m) => m[1]
+  );
+
+  const uniqueMatches = [...new Set([...titleMatches, ...contentMatches])];
 
   const [values, setValues] = useState({});
 
@@ -13,31 +22,26 @@ function TemplateForm({ template, onValuesChange }) {
     onValuesChange(updated); // gửi ngược lại Mail
   };
 
+  // Reset form khi template thay đổi
   useEffect(() => {
     setValues({});
-  }, [template]);
-
-  const handleSubmit = () => {
-    console.log(values);
-    // Gửi fetch POST tới BE
-    // fetch("/api/send", { method: "POST", body: JSON.stringify(values) })
-  };
+  }, [templateTitle, templateContent]);
 
   return (
-    <div>
-      <p>
-        <b>Template gốc:</b> {template}
-      </p>
-      {matches.map((param) => (
+    <div className="form-group">
+      <label>
+        <h2>Các tham số</h2>
+      </label>
+      {uniqueMatches.map((param) => (
         <div key={param}>
           <label>{param}: </label>
           <input
             value={values[param] || ""}
             onChange={(e) => handleChange(param, e.target.value)}
+            placeholder={`Nhập giá trị cho ${param}`}
           />
         </div>
       ))}
-      <button onClick={handleSubmit}>Gửi Email</button>
     </div>
   );
 }

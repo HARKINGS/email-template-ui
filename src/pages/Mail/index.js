@@ -1,67 +1,118 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./Mail.css";
 import { useNavigate } from "react-router-dom";
 import TemplateForm from "./TemplateForm";
+import { getAllEmailTemplates, sendEmailTemplate } from "../../service/api";
 
 function Mail() {
   const navigate = useNavigate();
 
   const [id, setId] = useState("");
   const [to, setTo] = useState("");
-  const [templateContent, setTemplateContent] = useState("");
   const [variables, setVariables] = useState({});
+
+  const [templateContent, setTemplateContent] = useState("");
+  const [templateTitle, setTemplateTitle] = useState("");
   const [templates, setTemplates] = useState([]);
-  const [loading, setLoading] = useState(false);
+
+  const [notification, setNotification] = useState("");
 
   // Lấy danh sách templates từ BE khi load trang
-  
+  const fetchTemplates = async () => {
+    try {
+      const response = await getAllEmailTemplates();
+      if (response.data.result) setTemplates(response.data.result);
+      else setTemplates([]);
+    } catch (e) {
+      console.error("Không load được danh sách do lỗi sau: " + e);
+      setNotification("Lỗi: Không thể tải danh sách template.");
+      setTemplates([]);
+    }
+  };
+
+  useEffect(() => {
+    fetchTemplates();
+  }, []);
+
+  // console.log(templates);
 
   // Khi chọn id -> gọi BE lấy content
-  const handleChangeId = () => {};
+  const handleSelectTemplate = (selectedId) => {
+    setId(selectedId);
+
+    if (!selectedId) {
+      setTemplateContent("");
+      return;
+    }
+
+    // Tìm template đầy đủ trong danh sách đã fetch về
+    const selectedTemplate = templates.find(
+      (t) => t.id.toString() === selectedId
+    );
+
+    if (selectedTemplate) {
+      setTemplateContent(selectedTemplate.templateContent);
+      setTemplateTitle(selectedTemplate.templateTitle);
+    }
+  };
 
   const handleVariablesChange = (newValues) => {
     setVariables(newValues);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setNotification("");
+
+    if (!id || !to) {
+      setNotification("Vui lòng điền đầy đủ thông tin");
+      return;
+    }
 
     const payload = {
-      id,
+      id: parseInt(id),
       to,
-      variables,
+      variables: variables,
     };
 
-    console.log("Payload gửi BE:", payload);
-    // fetch("/api/send", {
-    //   method: "POST",
-    //   headers: { "Content-Type": "application/json" },
-    //   body: JSON.stringify(payload),
-    // });
+    try {
+      await sendEmailTemplate(payload);
+      setNotification("Gửi email thành công");
+
+      setId("");
+      setTo("");
+      setTemplateContent("");
+    } catch (e) {
+      setNotification("Lỗi: Gửi email thất bại");
+      console.error("Payload gửi đi: ", payload);
+      console.error(e);
+    }
   };
 
   return (
     <div className="email-container">
-      <form className="email-sender-form">
+      <form className="email-sender-form" onSubmit={handleSubmit}>
         <h2>Gửi email template</h2>
-        <div className="email-template-info">
+        {notification && <p className="error-text">{notification}</p>}
+
+        <div className="form-group">
           <label htmlFor="id">Chọn ID template</label>
           <select
             id="id"
             value={id}
-            onChange={(e) => handleChangeId(e.target.value)}
+            onChange={(e) => handleSelectTemplate(e.target.value)}
             required
           >
             <option value="">-- Chọn template --</option>
-            {templates.map((t) => {
+            {templates.map((t) => (
               <option key={t.id} value={t.id}>
-                {t.id} - {t.name}
-              </option>;
-            })}
+                {t.id} - {t.templateTitle}
+              </option>
+            ))}
           </select>
         </div>
 
-        <div className="email-template-info">
+        <div className="form-group">
           <label htmlFor="to">To</label>
           <input
             id="to"
@@ -73,9 +124,7 @@ function Mail() {
           />
         </div>
 
-        {loading && <p>Đang tải template ...</p>}
-
-        {templateContent && !loading && (
+        {templateContent && (
           <>
             <div className="email-template-info">
               <label htmlFor="templateContent">Nội dung template</label>
@@ -83,7 +132,6 @@ function Mail() {
                 id="templateContent"
                 placeholder="Nội dung Template"
                 value={templateContent}
-                onChange={(e) => setTemplateContent(e.target.value)}
                 row={3}
               />
             </div>
@@ -91,7 +139,8 @@ function Mail() {
             {/* Khi có templateContent thì render TemplateForm */}
             {templateContent && (
               <TemplateForm
-                template={templateContent}
+                templateContent={templateContent}
+                templateTitle={templateTitle}
                 onValuesChange={handleVariablesChange}
               />
             )}
@@ -99,7 +148,11 @@ function Mail() {
         )}
 
         <div className="submit-btn">
-          <button type="submit" className="send-email-button">
+          <button
+            type="submit"
+            className="send-email-button"
+            onClick={handleSubmit}
+          >
             Gửi Mail
           </button>
           <button
